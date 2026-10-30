@@ -24,6 +24,7 @@ public class ProjectDto extends BaseDto {
     private Date endDate;
     private List<SprintDto> sprints = new ArrayList<>();
     private boolean archived = false;
+    private boolean deleted = false;
     private List<IssueGroupDto> issueGroups = new ArrayList<>();
     private List<ProjectMemberDto> projectMembers = new ArrayList<>();
     private UserDto owner;
@@ -109,6 +110,14 @@ public class ProjectDto extends BaseDto {
 
     public void setArchived(boolean archived) {
         this.archived = archived;
+    }
+
+    public boolean isDeleted() {
+        return deleted;
+    }
+
+    public void setDeleted(boolean deleted) {
+        this.deleted = deleted;
     }
 
     public List<ProjectMemberDto> getProjectMembers() {

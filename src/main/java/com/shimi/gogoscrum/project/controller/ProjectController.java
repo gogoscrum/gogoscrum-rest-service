@@ -86,6 +86,13 @@ public class ProjectController extends BaseController {
         projectService.delete(id);
     }
 
+    @Operation(summary = "Restore a project")
+    @Parameters({@Parameter(name = "id", description = "The project ID")})
+    @PostMapping("/{id}/restore")
+    public ProjectDto restore(@PathVariable Long id) {
+        return projectService.restore(id).toDto(true);
+    }
+
     @Operation(summary = "Archive a project")
     @Parameters({@Parameter(name = "id", description = "The project ID")})
     @PostMapping("/{id}/archive")

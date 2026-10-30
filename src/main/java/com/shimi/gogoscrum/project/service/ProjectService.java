@@ -17,6 +17,7 @@ public interface ProjectService extends GeneralService<Project, ProjectFilter> {
     void quitProject(Long projectId);
     Project archive(Long id);
     Project unarchive(Long id);
+    Project restore(Long id);
     Project transferTo(Long projectId, Long userId, boolean quit);
     List<SprintVelocityDto> getProjectVelocity(Long projectId);
     ProjectMember createMember(ProjectMember projectMember);

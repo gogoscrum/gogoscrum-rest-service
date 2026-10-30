@@ -234,6 +234,20 @@ public class ProjectServiceImpl extends BaseServiceImpl<Project, ProjectFilter> 
     }
 
     @Override
+    public Project restore(Long id) {
+        Project project = get(id);
+        User user = getCurrentUser();
+        if (!user.isAdmin()) {
+            ProjectMemberUtils.checkOwner(project, user);
+        }
+        project.setDeleted(false);
+        project.setUpdateTraceInfo(user);
+        Project updatedProject = repository.save(project);
+        log.info("Restored Project: {}", project);
+        return updatedProject;
+    }
+
+    @Override
     public Project archive(Long id) {
         Project project = get(id);
         ProjectMemberUtils.checkOwner(project, getCurrentUser());
